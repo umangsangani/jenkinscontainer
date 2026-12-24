@@ -1,0 +1,27 @@
+Docker file to create image of a jar file
+
+path -> /var/lib/jenkins/workspace/myfirstrepo
+
+From eclipse-temurin:17-jre-jammy
+WORKDIR /app
+COPY target/*.jar app.jar
+EXPOSE 8082
+CMD ["java", "-jar", "app.jar"]
+
+also add jenkins to docer user else it will give permission error
+sudo usermod -aG docker jenkins 
+
+********************************************************************
+In jenkins build steps add below
+
+mvn clean package
+IMAGE_NAME="my-spring-boot-app"
+cd /var/lib/jenkins/workspace/$JOB_NAME
+docker build -t $IMAGE_NAME:latest .
+docker image | grep $IMAGE_NAME
+
+
+sudo docker run -it -d -p 8082:9090 --name spring-app-cont my-spring-boot-app:latest
+
+localhost:8082
+*************************************************************************************
